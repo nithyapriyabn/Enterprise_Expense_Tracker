@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8080/api').replace(/\/+$/, '');
+
 const api = axios.create({
-  baseURL: 'http://localhost:8080/api',
+  baseURL: API_BASE_URL,
 });
 
 api.interceptors.request.use((config) => {
@@ -26,7 +28,7 @@ api.interceptors.response.use(
         if (!refreshToken) throw new Error('No refresh token found');
         
         // Use a clean axios instance to avoid interceptor loops
-        const { data } = await axios.post('http://localhost:8080/api/auth/refresh-token', { refreshToken });
+        const { data } = await axios.post(`${API_BASE_URL}/auth/refresh-token`, { refreshToken });
 
         const newToken = data.accessToken;
         const newRefreshToken = data.refreshToken;
